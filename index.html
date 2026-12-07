@@ -150,8 +150,9 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.06); transition:border-color .3s, transform .3s var(--ease), box-shadow .3s; }
   .ticker .pills .row span:hover { border-color:var(--green); transform:translateY(-3px); box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 10px 26px rgba(25,245,140,.18); }
   .ticker .pills .row span:nth-child(3n+2):hover { border-color:var(--red); box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 10px 26px rgba(255,46,77,.18); }
-  .ticker .pills .row span .pi { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:14px; background:rgba(25,245,140,.12); border:1px solid rgba(25,245,140,.3); }
-  .ticker .pills .row span:nth-child(3n+2) .pi { background:rgba(255,46,77,.12); border-color:rgba(255,46,77,.35); }
+  .ticker .pills .row span .pi { width:30px; height:30px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:0; color:var(--green); background:rgba(25,245,140,.12); border:1px solid rgba(25,245,140,.3); }
+  .ticker .pills .row span .pi svg { width:15px; height:15px; display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .ticker .pills .row span:nth-child(3n+2) .pi { color:var(--red); background:rgba(255,46,77,.12); border-color:rgba(255,46,77,.35); }
   .ticker .pills .row span small { font:500 11px 'JetBrains Mono',monospace; color:var(--mist); }
 
   section.block { padding:110px 0; position:relative; z-index:1; background:rgba(4,6,5,0.74); }
@@ -774,11 +775,24 @@ const ROLES = ['Flutter Developer','On-device ML','Offline-first apps','AI assis
 })();
 
 const MQ1 = ['Flutter','On-device ML','Offline-first','AI assistants','Go on AWS','Android & iOS'];
-const MQ2 = [['🏟️','ATIUM Sports','flagship'],['⏱️','AssessPro','on-device'],['🌱','Thamizh','personal'],['⛅','Weather & News','open source'],
-  ['🧠','ML Kit','pose · face'],['🎙️','Vosk','offline voice'],['🧩','Riverpod','state'],['📊','PostHog','analytics'],['✨','Bedrock','AI'],['☁️','AWS','cloud'],['🐹','Go','backend']];
+const IC = {
+  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  watch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/>',
+  cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',
+  scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  chart:'<path d="M5 20V11M12 20V5M19 20v-6"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>'
+};
+const MQ2 = [['star','ATIUM Sports','flagship'],['watch','AssessPro','on-device'],['leaf','Thamizh','personal'],['cloud','Weather & News','open source'],
+  ['scan','ML Kit','pose · face'],['mic','Vosk','offline voice'],['layers','Riverpod','state'],['chart','PostHog','analytics'],['spark','Bedrock','AI'],['server','AWS','cloud'],['code','Go','backend']];
 function fillRow(el, html){ el.innerHTML = html + html + html + html; }
 fillRow($('#mq1'), MQ1.map(t => `<span><em>${t}<b>${t}</b></em><i></i></span>`).join(''));
-fillRow($('#mq2'), MQ2.map(([ic, t, s]) => `<span><span class="pi">${ic}</span>${t}<small>${s}</small></span>`).join(''));
+fillRow($('#mq2'), MQ2.map(([ic, t, s]) => `<span><i class="pi"><svg viewBox="0 0 24 24">${IC[ic]}</svg></i>${t}<small>${s}</small></span>`).join(''));
 const lanes = [...$$('.ticker .lane')];
 lanes.forEach(l => { l.addEventListener('pointerenter', () => l.dataset.hold = '1'); l.addEventListener('pointerleave', () => delete l.dataset.hold); });
 
