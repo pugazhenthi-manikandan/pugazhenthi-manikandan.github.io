@@ -16,6 +16,10 @@ An interactive, single-page portfolio with a 3D animated hero, a page-wide parti
 
 ## ✨ Features
 
+- **Black / neon green / red** theme with film grain, a loading screen and a custom magnetic cursor
+- **Interactive hero**: letter-by-letter 3D title, a role line that scrambles between titles, and a click-to-shockwave particle sphere
+- **Scroll-velocity marquees**, a sticky Highlights section that scrolls sideways through 3D cards, and an Experience timeline whose line draws as you scroll
+- **Command menu** (Ctrl/⌘ + K), skill filters, copy-to-clipboard contact, and floating-label form fields
 - **3D hero centerpiece**: a breathing particle icosahedron around a metallic core, with three orbit rings and glowing moons, rendered in [Three.js](https://threejs.org/)
 - **Page-wide 3D depth field**: a starfield, floating wireframe shapes and a perspective grid floor that parallax as you scroll
 - **3D portrait card** with layered depth and floating chips
