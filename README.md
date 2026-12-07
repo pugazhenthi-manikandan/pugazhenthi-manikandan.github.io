@@ -16,11 +16,13 @@ An interactive, single-page portfolio with a 3D animated hero, a page-wide parti
 
 ## ✨ Features
 
-- **3D hero centerpiece** — a glowing, breathing icosahedron of particles with a wireframe and halo, rendered in [Three.js](https://threejs.org/)
-- **Page-wide particle depth field** that drifts and parallaxes as you scroll
-- **3D tilt** on skill and project cards that follows the cursor
-- **Animated counters**, scroll-reveal sections, and an active-section nav
-- **Project showcases** with phone-frame screenshots and a click-to-enlarge lightbox
+- **3D hero centerpiece**: a breathing particle icosahedron around a metallic core, with three orbit rings and glowing moons, rendered in [Three.js](https://threejs.org/)
+- **Page-wide 3D depth field**: a starfield, floating wireframe shapes and a perspective grid floor that parallax as you scroll
+- **3D portrait card** with layered depth and floating chips
+- **3D tilt + glare** on every card, following the cursor (fine pointers only)
+- **Flip cards** for recent highlights, a rotating **3D tech ring**, extruded headings and pressable 3D buttons
+- **Project showcases** in angled 3D phone frames, plus an extruded 3D logo for Thamizh
+- **Animated counters**, scroll-reveal sections with a perspective tilt, a scroll-progress bar and an active-section nav
 - **WhatsApp contact form** — composes a pre-filled message straight to chat
 - Fully **responsive** and respects `prefers-reduced-motion`
 
@@ -36,6 +38,8 @@ An interactive, single-page portfolio with a 3D animated hero, a page-wide parti
 ```
 .
 ├── index.html                  # the entire site (markup, styles, scripts)
+├── profile.jpg                 # profile photo (About section)
+├── thamizh-logo.png            # Thamizh app logo
 ├── weather-app-screenshot.jpg  # Weather & News preview
 ├── atium-app-screenshot.jpg    # ATIUM Sports preview
 ├── weather-demo.mp4            # demo video (large — consider a Release)
@@ -44,8 +48,10 @@ An interactive, single-page portfolio with a 3D animated hero, a page-wide parti
 
 ## 📱 Featured projects
 
-- **Weather & News** — location-aware Flutter app pairing real-time weather with mood-matched news. → [Repo](https://github.com/pugazh-atium/WeatherApp)
-- **ATIUM Sports** — performance-intelligence platform for athletes and coaches (professional work at Scermlind Healthcare Innovations; source is private).
+- **ATIUM Sports**: flagship performance-intelligence platform for athletes and coaches (professional work at Scermlind Healthcare Innovations Private Limited; source is private).
+- **ATIUM AssessPro**: field fitness testing on the phone, with a camera sprint timer, ML Kit pose sit-ups and readings from photos, all working offline (professional; private).
+- **Thamizh**: private personal-finance app that turns bank SMS into transactions and tracks budgets, investments (NAV, XIRR) and insurance, with encrypted backups. Everything stays on the device.
+- **Weather & News**: location-aware Flutter app pairing real-time weather with mood-matched news. → [Repo](https://github.com/pugazh-atium/WeatherApp)
 
 ## 📬 Contact
 

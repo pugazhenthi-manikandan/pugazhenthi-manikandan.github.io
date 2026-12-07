@@ -4,10 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pugazhenthi Manikandan — Flutter Developer</title>
+<meta name="description" content="Pugazhenthi Manikandan — Flutter developer in Chennai building ATIUM Sports, on-device ML, offline-first and AI features for Android and iOS." />
+<meta name="theme-color" content="#05060a" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg:#05060a; --panel:#0c1016; --line:#1b2230; --fg:#EAF2F8; --mist:#8B96A5; --teal:#2DD4BF; --violet:#8B7CF6; }
+  :root { --bg:#05060a; --panel:#0c1016; --panel2:#10151e; --line:#1b2230; --fg:#EAF2F8; --mist:#8B96A5; --teal:#2DD4BF; --violet:#8B7CF6; --gold:#E9C46A; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { background:var(--bg); color:var(--fg); font-family:'Sora',sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
@@ -15,172 +17,286 @@
   ::-webkit-scrollbar { width:10px; } ::-webkit-scrollbar-thumb { background:var(--line); border-radius:6px; }
   a { color:inherit; text-decoration:none; }
   .mono { font-family:'JetBrains Mono',monospace; }
-  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
   .accent { background:linear-gradient(120deg,var(--teal),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 
-  #bg { position:fixed; inset:0; z-index:-2;
+  #progress { position:fixed; top:0; left:0; height:2px; width:0; z-index:60; background:linear-gradient(90deg,var(--teal),var(--violet)); box-shadow:0 0 12px var(--teal); }
+  #bg { position:fixed; inset:0; z-index:-3;
     background:
       radial-gradient(1100px 760px at 72% 28%, rgba(45,212,191,.13), transparent 60%),
       radial-gradient(900px 680px at 22% 78%, rgba(139,124,246,.15), transparent 60%),
       var(--bg); }
+  #grid-floor { position:fixed; left:-50%; right:-50%; bottom:-30vh; height:80vh; z-index:-2; pointer-events:none;
+    background-image:linear-gradient(rgba(45,212,191,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(139,124,246,.14) 1px, transparent 1px);
+    background-size:64px 64px; transform:perspective(600px) rotateX(72deg); transform-origin:center top;
+    mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 75%); -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 75%);
+    animation:floor 9s linear infinite; opacity:.55; }
+  @keyframes floor { to { background-position:0 64px, 0 0; } }
   #bg-canvas { position:fixed; inset:0; z-index:-1; }
 
-  nav { position:fixed; top:0; inset-inline:0; z-index:50; backdrop-filter:blur(14px); background:rgba(5,6,10,0.55); border-bottom:1px solid var(--line); }
+  nav { position:fixed; top:0; inset-inline:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(5,6,10,0.55); border-bottom:1px solid var(--line); }
   nav .row { height:62px; display:flex; align-items:center; justify-content:space-between; }
-  nav .logo { font-weight:700; }
-  nav .links { display:flex; gap:30px; font-size:14px; }
+  nav .logo { font-weight:700; display:flex; align-items:center; gap:10px; }
+  .cube-logo { width:22px; height:22px; position:relative; transform-style:preserve-3d; animation:spin 9s linear infinite; }
+  .cube-logo i { position:absolute; inset:0; border:1.5px solid var(--teal); background:rgba(45,212,191,.08); }
+  .cube-logo i:nth-child(1){transform:translateZ(11px)} .cube-logo i:nth-child(2){transform:rotateY(180deg) translateZ(11px)}
+  .cube-logo i:nth-child(3){transform:rotateY(90deg) translateZ(11px); border-color:var(--violet)} .cube-logo i:nth-child(4){transform:rotateY(-90deg) translateZ(11px); border-color:var(--violet)}
+  .cube-logo i:nth-child(5){transform:rotateX(90deg) translateZ(11px)} .cube-logo i:nth-child(6){transform:rotateX(-90deg) translateZ(11px)}
+  @keyframes spin { from{transform:rotateX(-24deg) rotateY(0)} to{transform:rotateX(-24deg) rotateY(360deg)} }
+  nav .links { display:flex; gap:26px; font-size:14px; }
   nav .links a { color:var(--mist); transition:color .2s; }
   nav .links a:hover, nav .links a.on { color:var(--fg); }
-  nav .cta { font-size:14px; font-weight:500; color:var(--bg); background:var(--teal); padding:8px 16px; border-radius:9px; transition:opacity .2s; }
-  nav .cta:hover { opacity:.9; }
+  nav .cta { font-size:14px; font-weight:500; color:var(--bg); background:var(--teal); padding:8px 16px; border-radius:9px; transition:transform .2s, box-shadow .2s; box-shadow:0 4px 0 #14907f; }
+  nav .cta:hover { transform:translateY(-2px); box-shadow:0 6px 0 #14907f, 0 10px 24px rgba(45,212,191,.35); }
   .burger { display:none; background:none; border:0; color:var(--fg); cursor:pointer; }
   .mobile-menu { display:none; flex-direction:column; gap:14px; padding:16px 24px 22px; border-top:1px solid var(--line); background:var(--bg); }
   .mobile-menu a { color:var(--mist); }
 
-  .hero { position:relative; min-height:100vh; display:flex; align-items:center; background:transparent; }
-  .hero .content { position:relative; z-index:2; pointer-events:none; max-width:680px; }
+  .hero { position:relative; min-height:100vh; display:flex; align-items:center; perspective:1200px; }
+  .hero .content { position:relative; z-index:2; pointer-events:none; max-width:700px; transform-style:preserve-3d;
+    transform:rotateX(calc(var(--hp,0) * 18deg)) translateZ(calc(var(--hp,0) * -160px)); opacity:calc(1 - var(--hp,0) * 1.2); }
   .hero .content a { pointer-events:auto; }
-  .badge { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); display:inline-flex; align-items:center; gap:8px; }
+  .badge { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(45,212,191,.25); background:rgba(45,212,191,.06); padding:7px 13px; border-radius:99px; }
   .badge .dot { width:8px; height:8px; border-radius:50%; background:var(--teal); animation:pulse 1.7s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.6)} }
-  .hero h1 { font-size:clamp(2.8rem,7.5vw,5.8rem); font-weight:800; line-height:1.0; letter-spacing:-.025em; margin:18px 0 0; text-shadow:0 0 60px rgba(45,212,191,.22); }
-  .hero p.lead { color:var(--mist); font-size:clamp(1rem,1.5vw,1.18rem); max-width:560px; margin-top:22px; line-height:1.6; }
+  .hero h1 { font-size:clamp(2.8rem,7.5vw,5.8rem); font-weight:800; line-height:1.02; letter-spacing:-.025em; margin:20px 0 0;
+    text-shadow:0 1px 0 #1d2a3a, 0 2px 0 #18222f, 0 3px 0 #141c27, 0 4px 0 #10161f, 0 5px 0 #0c1118, 0 14px 30px rgba(0,0,0,.6), 0 0 60px rgba(45,212,191,.18); }
+  .hero h1 .accent { text-shadow:none; filter:drop-shadow(0 5px 0 rgba(20,40,60,.9)) drop-shadow(0 0 22px rgba(45,212,191,.35)); }
+  .hero p.lead { color:var(--mist); font-size:clamp(1rem,1.5vw,1.18rem); max-width:580px; margin-top:22px; line-height:1.6; }
   .hero .btns { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
-  .btn { font-weight:500; padding:13px 22px; border-radius:11px; transition:all .2s; font-size:15px; }
-  .btn.primary { background:var(--teal); color:var(--bg); } .btn.primary:hover { opacity:.9; transform:translateY(-2px); }
-  .btn.ghost { border:1px solid var(--line); color:var(--fg); } .btn.ghost:hover { border-color:var(--teal); color:var(--teal); }
+  .btn { font-weight:500; padding:13px 22px; border-radius:11px; transition:transform .2s, box-shadow .2s, border-color .2s, color .2s; font-size:15px; display:inline-block; }
+  .btn.primary { background:var(--teal); color:var(--bg); box-shadow:0 5px 0 #14907f, 0 12px 28px rgba(45,212,191,.25); }
+  .btn.primary:hover { transform:translateY(-3px); box-shadow:0 8px 0 #14907f, 0 18px 34px rgba(45,212,191,.35); }
+  .btn.primary:active { transform:translateY(3px); box-shadow:0 2px 0 #14907f; }
+  .btn.ghost { border:1px solid var(--line); color:var(--fg); background:rgba(12,16,22,.6); box-shadow:0 5px 0 #0a0d13; }
+  .btn.ghost:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-3px); box-shadow:0 8px 0 #0a0d13; }
+  .hero .now { margin-top:34px; display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--mist); }
+  .hero .now span { border:1px solid var(--line); background:rgba(12,16,22,.55); border-radius:8px; padding:6px 11px; }
+  .hero .now b { color:var(--fg); font-weight:500; }
   .scrollhint { position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:2; color:var(--mist); font-size:12px; display:flex; flex-direction:column; align-items:center; gap:6px; }
   .scrollhint svg { animation:bob 1.8s ease-in-out infinite; }
   @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
 
-  section.block { padding:96px 0; position:relative; z-index:1; background:rgba(5,6,10,0.72); }
+  section.block { padding:100px 0; position:relative; z-index:1; background:rgba(5,6,10,0.72); }
   .eyebrow { font-size:13px; color:var(--teal); margin-bottom:12px; }
-  h2.title { font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:700; letter-spacing:-.02em; margin-bottom:40px; }
-  .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  h2.title { font-size:clamp(1.8rem,3.6vw,2.7rem); font-weight:700; letter-spacing:-.02em; margin-bottom:44px;
+    text-shadow:0 1px 0 #1a2433, 0 2px 0 #141c28, 0 3px 0 #0f151e, 0 10px 22px rgba(0,0,0,.55); }
+  .sec-head { perspective:900px; }
+  .reveal { opacity:0; transform:translateY(34px) rotateX(14deg); transform-origin:50% 100%; transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
   .reveal.in { opacity:1; transform:none; }
+  .tl-item.reveal { transform:translateX(-40px) rotateY(18deg); transform-origin:0 50%; }
+  .tl-item.reveal.in { transform:none; }
 
-  .statswrap { position:relative; z-index:1; }
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-top:-40px; }
-  .stats .cell { background:rgba(5,6,10,0.92); padding:26px 16px; text-align:center; }
-  .stats .n { font-size:1.9rem; font-weight:800; color:var(--teal); }
+  .statswrap { position:relative; z-index:1; perspective:1000px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:-46px; transform-style:preserve-3d; }
+  .stats .cell { background:linear-gradient(160deg, rgba(16,21,30,.95), rgba(5,6,10,.95)); border:1px solid var(--line); border-radius:16px; padding:26px 16px; text-align:center;
+    box-shadow:0 6px 0 #0a0d13, 0 22px 40px rgba(0,0,0,.45); transition:transform .3s cubic-bezier(.22,1,.36,1), border-color .3s; transform-style:preserve-3d; }
+  .stats .cell:hover { transform:translateY(-6px) rotateX(10deg); border-color:rgba(45,212,191,.5); }
+  .stats .n { font-size:2rem; font-weight:800; color:var(--teal); transform:translateZ(30px); text-shadow:0 3px 0 #0d4f47, 0 0 20px rgba(45,212,191,.35); }
   .stats .l { color:var(--mist); font-size:13px; margin-top:4px; }
 
   .about-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:48px; }
   .about-grid p { color:var(--mist); font-size:1.08rem; line-height:1.7; margin-bottom:16px; }
-  .facts > div { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:12px 0; }
-  .facts span.k { color:var(--mist); font-size:14px; } .facts span.v { font-size:14px; font-weight:500; }
+  .about-grid p b { color:var(--fg); font-weight:500; }
+  .facts { background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:18px; padding:8px 22px; box-shadow:0 6px 0 #0a0d13, 0 24px 50px rgba(0,0,0,.4); }
+  .facts > div { display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding:13px 0; }
+  .facts > div:last-child { border-bottom:0; }
+  .facts span.k { color:var(--mist); font-size:14px; } .facts span.v { font-size:14px; font-weight:500; text-align:right; }
 
-  .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .skill { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; transition:border-color .25s, transform .15s ease-out; transform-style:preserve-3d; }
+  .tilt { transform-style:preserve-3d; will-change:transform; transition:transform .5s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .3s; position:relative; }
+  .tilt.live { transition:transform .08s linear, border-color .25s, box-shadow .3s; }
+  .tilt .glare { position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.10), transparent 45%); }
+  .tilt:hover .glare { opacity:1; }
+  .z1 { transform:translateZ(18px); } .z2 { transform:translateZ(34px); } .z3 { transform:translateZ(54px); }
+
+  .ring-stage { height:210px; perspective:1400px; perspective-origin:50% 20%; display:flex; align-items:center; justify-content:center; margin:-24px 0 26px; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent); }
+  .ring { position:relative; width:150px; height:44px; transform-style:preserve-3d; animation:ring 30s linear infinite; }
+  .ring span { position:absolute; inset:0; display:grid; place-items:center; font-size:13px; border:1px solid rgba(45,212,191,.35); border-radius:10px; background:rgba(12,16,22,.85); color:var(--fg); backface-visibility:hidden; box-shadow:0 0 18px rgba(45,212,191,.12) inset; }
+  @keyframes ring { from{transform:rotateX(-8deg) rotateY(0)} to{transform:rotateX(-8deg) rotateY(-360deg)} }
+  .skills-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; perspective:1200px; }
+  .skill { background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 5px 0 #0a0d13, 0 16px 30px rgba(0,0,0,.35); }
   .skill:hover { border-color:var(--teal); }
-  .skill .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-  .skill h3 { font-size:1.05rem; font-weight:600; }
-  .skill .lvl { font-size:11px; color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:5px; padding:2px 8px; }
-  .skill .cat { color:var(--mist); font-size:13px; margin-bottom:12px; }
+  .skill .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .skill h3 { font-size:1.02rem; font-weight:600; }
+  .skill .lvl { font-size:10.5px; color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:5px; padding:2px 7px; white-space:nowrap; }
+  .skill .cat { color:var(--mist); font-size:12.5px; margin-bottom:12px; }
   .bar { height:6px; border-radius:99px; background:var(--line); overflow:hidden; }
-  .bar > i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--teal),var(--violet)); width:0; transition:width 1.1s cubic-bezier(.22,1,.36,1); }
+  .bar > i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--teal),var(--violet)); width:0; transition:width 1.1s cubic-bezier(.22,1,.36,1); box-shadow:0 0 10px rgba(45,212,191,.5); }
 
-  .timeline { border-left:1px solid var(--line); margin-left:6px; }
+  .timeline { border-left:1px solid var(--line); margin-left:6px; perspective:1200px; }
   .tl-item { position:relative; padding-left:30px; padding-bottom:34px; }
   .tl-item::before { content:''; position:absolute; left:-7px; top:6px; width:13px; height:13px; border-radius:50%; background:var(--teal); border:4px solid var(--bg); box-shadow:0 0 14px rgba(45,212,191,.6); }
+  .tl-card { background:linear-gradient(160deg,rgba(16,21,30,.8),rgba(12,16,22,.6)); border:1px solid var(--line); border-radius:16px; padding:22px 24px; box-shadow:0 5px 0 #0a0d13, 0 20px 40px rgba(0,0,0,.35); }
   .tl-item .head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:baseline; }
   .tl-item h3 { font-size:1.2rem; font-weight:600; }
   .tl-item .when { color:var(--mist); font-size:13px; }
-  .tl-item .org { color:var(--teal); font-size:14px; margin:3px 0 10px; }
-  .tl-item ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .tl-item .org { color:var(--teal); font-size:14px; margin:3px 0 12px; }
+  .tl-item ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
   .tl-item li { color:var(--mist); display:flex; gap:10px; line-height:1.6; }
   .tl-item li::before { content:'▸'; color:var(--teal); }
+  .tl-item li b { color:var(--fg); font-weight:500; }
 
-  .proj { background:var(--panel); border:1px solid var(--line); border-radius:24px; overflow:hidden; margin-bottom:28px; transition:border-color .25s, transform .15s ease-out; transform-style:preserve-3d; }
-  .proj:hover { border-color:var(--teal); }
+  .hl-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .flip { perspective:1000px; height:236px; cursor:pointer; }
+  .flip .card { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.22,1,.36,1); }
+  .flip:hover .card, .flip.on .card { transform:rotateY(180deg); }
+  .flip .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:18px; border:1px solid var(--line); padding:22px; display:flex; flex-direction:column;
+    background:linear-gradient(160deg,var(--panel2),var(--panel)); box-shadow:0 6px 0 #0a0d13, 0 22px 44px rgba(0,0,0,.45); }
+  .flip .front { justify-content:space-between; }
+  .flip .front .ico { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; font-size:24px; background:linear-gradient(145deg,rgba(45,212,191,.22),rgba(139,124,246,.22)); border:1px solid rgba(45,212,191,.35); box-shadow:0 4px 0 rgba(13,79,71,.8), 0 0 24px rgba(45,212,191,.2); }
+  .flip .front h3 { font-size:1.08rem; font-weight:600; line-height:1.35; }
+  .flip .front .tag { font-size:11px; color:var(--teal); }
+  .flip .front .turn { font-size:10.5px; color:var(--mist); }
+  .flip .back { transform:rotateY(180deg); border-color:rgba(45,212,191,.45); background:linear-gradient(160deg,#0f1b22,#0f1220); gap:10px; }
+  .flip .back h4 { font-size:.95rem; color:var(--teal); font-weight:600; }
+  .flip .back p { font-size:12.8px; color:var(--mist); line-height:1.6; }
+
+  .proj { background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:24px; margin-bottom:34px; box-shadow:0 8px 0 #0a0d13, 0 30px 60px rgba(0,0,0,.45); }
+  .proj:hover { border-color:rgba(45,212,191,.55); }
   .proj .inner { display:grid; grid-template-columns:1.05fr 1fr; }
-  .proj .visual { position:relative; min-height:330px; display:flex; align-items:center; justify-content:center; padding:36px; border-right:1px solid var(--line);
+  .proj.flipside .inner { grid-template-columns:1fr 1.05fr; }
+  .proj.flipside .visual { order:2; border-right:0; border-left:1px solid var(--line); border-radius:0 24px 24px 0; }
+  .proj .visual { position:relative; min-height:380px; display:flex; align-items:center; justify-content:center; padding:36px; border-right:1px solid var(--line); border-radius:24px 0 0 24px; perspective:1100px; transform-style:flat;
     background:radial-gradient(420px 420px at 50% 40%, rgba(45,212,191,.10), transparent 60%), radial-gradient(circle at 1px 1px, rgba(94,234,212,.07) 1px, transparent 0); background-size:auto, 34px 34px; }
-  .phoneframe { width:182px; border-radius:30px; border:1px solid var(--line); background:#05060a; padding:8px; box-shadow:0 30px 70px rgba(0,0,0,.5); cursor:zoom-in; animation:float 6s ease-in-out infinite; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-  .phoneframe img { width:100%; display:block; border-radius:23px; }
-  .visual .ziphint { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); font-size:10px; color:var(--mist); }
-  .proj .body { padding:34px; }
-  .proj .pill { font-size:12px; color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:99px; padding:5px 13px; }
-  .proj h3 { font-size:1.5rem; font-weight:700; margin-top:16px; }
+  .proj .visual::after { content:''; position:absolute; left:22%; right:22%; bottom:34px; height:26px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.65), transparent); filter:blur(4px); }
+  .phone3d { position:relative; z-index:1; width:186px; border-radius:30px; border:1px solid #2a3446; background:#05060a; padding:8px; cursor:zoom-in;
+    transform:rotateY(var(--ry,-20deg)) rotateX(8deg) translateZ(40px); transition:transform .9s cubic-bezier(.22,1,.36,1);
+    box-shadow:1px 1px 0 #1e2838, 2px 2px 0 #1b2433, 3px 3px 0 #18202d, 4px 4px 0 #151c28, 5px 5px 0 #121823, 6px 6px 0 #10151f, 7px 7px 0 #0d121a, 30px 40px 70px rgba(0,0,0,.6);
+    animation:float 6s ease-in-out infinite; }
+  .proj.flipside .phone3d { --ry:20deg; box-shadow:-1px 1px 0 #1e2838, -2px 2px 0 #1b2433, -3px 3px 0 #18202d, -4px 4px 0 #151c28, -5px 5px 0 #121823, -6px 6px 0 #10151f, -7px 7px 0 #0d121a, -30px 40px 70px rgba(0,0,0,.6); }
+  .proj:hover .phone3d { --ry:0deg; }
+  @keyframes float { 0%,100%{translate:0 0} 50%{translate:0 -10px} }
+  .phone3d img { width:100%; display:block; border-radius:23px; }
+  .phone3d::before { content:''; position:absolute; top:13px; left:50%; width:54px; height:6px; margin-left:-27px; border-radius:6px; background:#0b0e14; z-index:2; }
+  .visual .ziphint { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); font-size:10px; color:var(--mist); z-index:2; }
+  .proj .body { padding:36px; }
+  .proj .pill { font-size:12px; color:var(--teal); border:1px solid rgba(45,212,191,.3); border-radius:99px; padding:5px 13px; display:inline-block; }
+  .proj .pill.gold { color:var(--gold); border-color:rgba(233,196,106,.35); }
+  .proj .pill.flag { color:var(--violet); border-color:rgba(139,124,246,.4); margin-left:6px; }
+  .proj h3 { font-size:1.6rem; font-weight:700; margin-top:16px; text-shadow:0 2px 0 #141c28, 0 8px 18px rgba(0,0,0,.5); }
   .proj .tagl { color:var(--violet); font-size:14px; font-weight:500; margin-bottom:12px; }
   .proj .desc { color:var(--mist); font-size:14px; line-height:1.65; margin-bottom:18px; }
   .feat { display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; margin-bottom:18px; }
   .feat li { list-style:none; color:var(--mist); font-size:12.5px; display:flex; gap:8px; line-height:1.5; }
   .feat li::before { content:'▸'; color:var(--teal); }
   .stacktags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-  .stacktags span { font-size:11px; color:var(--mist); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:4px 9px; }
+  .stacktags span { font-size:11px; color:var(--mist); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:4px 9px; box-shadow:0 2px 0 #0a0d13; }
   .meta { font-size:11px; color:var(--mist); margin-bottom:18px; }
   .projbtns { display:flex; flex-wrap:wrap; gap:11px; }
-  .projbtns a { font-size:13px; font-weight:500; padding:9px 15px; border-radius:9px; transition:all .2s; }
-  .projbtns a.solid { background:var(--teal); color:var(--bg); } .projbtns a.solid:hover { opacity:.9; }
-  .projbtns a.out { border:1px solid var(--line); color:var(--fg); } .projbtns a.out:hover { border-color:var(--teal); color:var(--teal); }
+  .projbtns a { font-size:13px; font-weight:500; padding:9px 15px; border-radius:9px; transition:transform .2s, box-shadow .2s, color .2s, border-color .2s; }
+  .projbtns a.solid { background:var(--teal); color:var(--bg); box-shadow:0 4px 0 #14907f; } .projbtns a.solid:hover { transform:translateY(-2px); box-shadow:0 6px 0 #14907f; }
+  .projbtns a.out { border:1px solid var(--line); color:var(--fg); box-shadow:0 4px 0 #0a0d13; } .projbtns a.out:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
   .locknote { font-size:12px; color:var(--mist); border:1px solid var(--line); border-radius:10px; padding:11px 14px; background:var(--bg); display:flex; gap:9px; }
+
+  .mock { width:100%; aspect-ratio:9/19; border-radius:23px; overflow:hidden; position:relative; background:linear-gradient(170deg,#0d1b2a,#111633 60%,#0a0f1d); display:flex; flex-direction:column; align-items:center; padding:30px 12px 14px; gap:10px; }
+  .mock .mt { font-size:9px; letter-spacing:1.5px; color:var(--mist); text-transform:uppercase; }
+  .mock svg.dial { width:112px; height:112px; }
+  .mock .time { font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:500; color:var(--fg); margin-top:-74px; margin-bottom:46px; }
+  .mock .lanes { width:100%; display:flex; flex-direction:column; gap:6px; margin-top:auto; }
+  .mock .lane { display:flex; justify-content:space-between; font-size:9px; padding:7px 9px; border-radius:8px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.06); color:var(--mist); }
+  .mock .lane b { color:var(--teal); font-weight:500; font-family:'JetBrains Mono',monospace; }
+  .mock .pose { position:absolute; right:12px; top:44px; width:44px; height:58px; opacity:.85; }
+  .dial .arc { stroke-dasharray:283; stroke-dashoffset:283; animation:dial 4s cubic-bezier(.6,.1,.3,1) infinite; }
+  @keyframes dial { 0%{stroke-dashoffset:283} 70%,100%{stroke-dashoffset:40} }
+
+  .logo3d { position:relative; z-index:1; width:190px; height:240px; transform-style:preserve-3d; transform:rotateY(var(--ry,22deg)) rotateX(8deg) translateZ(30px); transition:transform .9s cubic-bezier(.22,1,.36,1); animation:float 6s ease-in-out infinite; cursor:zoom-in; }
+  .proj:hover .logo3d { --ry:-8deg; }
+  .logo3d img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .logo3d img.ex { filter:brightness(.35) saturate(1.4); }
+  .logo3d img.top { filter:drop-shadow(0 0 26px rgba(76,175,80,.35)); }
+  .side { display:flex; flex-direction:column; gap:26px; }
+  .portrait-stage { perspective:1100px; display:flex; justify-content:center; padding:10px 0 6px; }
+  .portrait { position:relative; width:min(270px,78%); aspect-ratio:4/5; transform-style:preserve-3d; transform:rotateY(-14deg) rotateX(6deg); transition:transform .9s cubic-bezier(.22,1,.36,1); animation:float 7s ease-in-out infinite; }
+  .portrait-stage:hover .portrait { transform:rotateY(0) rotateX(0); }
+  .portrait .layer { position:absolute; inset:0; border-radius:26px; }
+  .portrait .l1 { transform:translateZ(-36px) translate(14px,14px); background:linear-gradient(140deg,rgba(139,124,246,.55),rgba(45,212,191,.25)); filter:blur(.5px); }
+  .portrait .l2 { transform:translateZ(-18px) translate(7px,7px); border:1px solid rgba(45,212,191,.5); background:rgba(12,16,22,.6); }
+  .portrait .photo { overflow:hidden; border:1px solid #2a3446; background:linear-gradient(160deg,var(--panel2),var(--panel)); box-shadow:0 30px 60px rgba(0,0,0,.55), 0 0 40px rgba(45,212,191,.12);
+    display:grid; place-items:center; font-size:3.4rem; font-weight:800; color:var(--teal); }
+  .portrait .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block; }
+  .portrait .photo::after { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(200deg,rgba(255,255,255,.12),transparent 40%,transparent 70%,rgba(5,6,10,.45)); pointer-events:none; }
+  .portrait .chip { position:absolute; left:-14px; bottom:22px; transform:translateZ(46px); font-size:11.5px; background:rgba(5,6,10,.9); border:1px solid rgba(45,212,191,.45); color:var(--fg); border-radius:10px; padding:8px 12px; display:flex; align-items:center; gap:7px; box-shadow:0 12px 26px rgba(0,0,0,.5); }
+  .portrait .chip i { width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal); }
+  .portrait .chip2 { left:auto; right:-14px; bottom:auto; top:20px; transform:translateZ(30px); border-color:rgba(139,124,246,.5); }
 
   .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
   .contact-grid .lead { color:var(--mist); font-size:1.08rem; line-height:1.7; margin-bottom:22px; }
   .clist a, .clist div { display:flex; align-items:center; gap:12px; padding:7px 0; color:var(--fg); transition:color .2s; }
   .clist a:hover { color:var(--teal); }
-  .clist .ic { width:40px; height:40px; border-radius:10px; background:var(--panel); border:1px solid var(--line); display:grid; place-items:center; }
-  .form { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .clist .ic { width:42px; height:42px; border-radius:11px; background:linear-gradient(150deg,var(--panel2),var(--panel)); border:1px solid var(--line); display:grid; place-items:center; box-shadow:0 4px 0 #0a0d13; transition:transform .2s; }
+  .clist a:hover .ic { transform:translateY(-3px) rotateX(18deg); }
+  .form { background:linear-gradient(160deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:0 6px 0 #0a0d13, 0 24px 50px rgba(0,0,0,.4); }
   .form label { font-size:13px; color:var(--mist); display:block; margin-bottom:6px; }
-  .form input, .form textarea { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 14px; color:var(--fg); font-family:inherit; font-size:14px; margin-bottom:14px; transition:border-color .2s; }
-  .form input:focus, .form textarea:focus { outline:none; border-color:var(--teal); }
-  .form button { width:100%; background:var(--teal); color:var(--bg); border:0; border-radius:10px; padding:13px; font-weight:600; font-family:inherit; cursor:pointer; font-size:14px; transition:opacity .2s; }
-  .form button:hover { opacity:.9; }
-  .form .note { color:var(--mist); font-size:11px; text-align:center; margin-top:10px; }
+  .form input, .form textarea { width:100%; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 14px; color:var(--fg); font-family:inherit; font-size:14px; margin-bottom:14px; transition:border-color .2s, box-shadow .2s; box-shadow:inset 0 2px 6px rgba(0,0,0,.5); }
+  .form input:focus, .form textarea:focus { outline:none; border-color:var(--teal); box-shadow:inset 0 2px 6px rgba(0,0,0,.5), 0 0 0 3px rgba(45,212,191,.15); }
+  .form button { width:100%; background:var(--teal); color:var(--bg); border:0; border-radius:10px; padding:13px; font-weight:600; font-family:inherit; cursor:pointer; font-size:14px; transition:transform .15s, box-shadow .15s; box-shadow:0 5px 0 #14907f; }
+  .form button:hover { transform:translateY(-2px); box-shadow:0 7px 0 #14907f; }
+  .form button:active { transform:translateY(3px); box-shadow:0 2px 0 #14907f; }
+  .form .note { color:var(--mist); font-size:11px; text-align:center; margin-top:12px; }
 
-  footer { border-top:1px solid var(--line); position:relative; z-index:1; background:rgba(5,6,10,0.8); }
+  footer { border-top:1px solid var(--line); position:relative; z-index:1; background:rgba(5,6,10,0.85); }
   footer .row { padding:30px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:var(--mist); font-size:14px; }
 
-  .lightbox { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.88); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
+  .lightbox { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.88); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; perspective:1200px; }
   .lightbox.open { display:flex; }
-  .lightbox img { max-height:88vh; border-radius:18px; border:1px solid var(--line); }
+  .lightbox img { max-height:88vh; max-width:100%; border-radius:18px; border:1px solid var(--line); animation:lbIn .6s cubic-bezier(.22,1,.36,1); }
+  @keyframes lbIn { from{ transform:rotateY(-35deg) scale(.8); opacity:0 } to{ transform:none; opacity:1 } }
 
+  @media (max-width:1000px) { .hl-grid { grid-template-columns:repeat(2,1fr); } .skills-grid { grid-template-columns:repeat(3,1fr); } }
   @media (max-width:880px) {
     nav .links, nav .cta { display:none; } .burger { display:block; }
     .about-grid, .contact-grid { grid-template-columns:1fr; gap:28px; }
     .skills-grid { grid-template-columns:1fr 1fr; }
-    .proj .inner { grid-template-columns:1fr; }
-    .proj .visual { border-right:0; border-bottom:1px solid var(--line); min-height:300px; }
+    .proj .inner, .proj.flipside .inner { grid-template-columns:1fr; }
+    .proj .visual, .proj.flipside .visual { order:0; border-right:0; border-left:0; border-bottom:1px solid var(--line); border-radius:24px 24px 0 0; min-height:340px; }
     .feat { grid-template-columns:1fr; }
     .stats { grid-template-columns:1fr 1fr; }
   }
-  @media (max-width:520px) { .skills-grid { grid-template-columns:1fr; } }
-  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none} .phoneframe,.scrollhint svg,.badge .dot{animation:none} html{scroll-behavior:auto} }
+  @media (max-width:520px) { .skills-grid, .hl-grid { grid-template-columns:1fr; } .proj .body { padding:26px; } }
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.tl-item.reveal{opacity:1;transform:none}
+    .phone3d,.portrait,.logo3d,.scrollhint svg,.badge .dot,.ring,.cube-logo,#grid-floor,.dial .arc{animation:none}
+    .dial .arc{stroke-dashoffset:40}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <div id="bg"></div>
+<div id="grid-floor"></div>
 <canvas id="bg-canvas"></canvas>
 
 <nav>
   <div class="wrap row">
-    <a href="#top" class="logo">Pugazhenthi <span class="accent">Manikandan</span></a>
+    <a href="#top" class="logo"><span class="cube-logo"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Pugazhenthi <span class="accent">Manikandan</span></span></a>
     <div class="links">
       <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
-      <a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="#highlights">Highlights</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="cta">Get in touch</a>
-    <button class="burger" onclick="var m=document.getElementById('mm');m.style.display=m.style.display==='flex'?'none':'flex'">
+    <button class="burger" aria-label="Menu" onclick="var m=document.getElementById('mm');m.style.display=m.style.display==='flex'?'none':'flex'">
       <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h18M4 13h18M4 19h18"/></svg>
     </button>
   </div>
   <div class="mobile-menu" id="mm">
-    <a href="#about" onclick="mm.style.display='none'">About</a><a href="#skills" onclick="mm.style.display='none'">Skills</a>
-    <a href="#experience" onclick="mm.style.display='none'">Experience</a><a href="#education" onclick="mm.style.display='none'">Education</a>
-    <a href="#projects" onclick="mm.style.display='none'">Projects</a><a href="#contact" onclick="mm.style.display='none'">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#highlights">Highlights</a>
+    <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap content">
+  <div class="wrap content" id="herocontent">
     <div class="badge"><span class="dot"></span> Available for work · Flutter Developer</div>
     <h1>Mobile apps,<br>built <span class="accent">to last.</span></h1>
-    <p class="lead">I'm Pugazhenthi Manikandan — a Flutter developer with 3+ years shipping cross-platform Android apps end to end, from clean architecture to Google Play production releases and AWS deployment.</p>
+    <p class="lead">I'm Pugazhenthi Manikandan, a Flutter developer with 4+ years of shipping Android and iOS apps end to end. My work covers on-device ML and offline-first sync, AI assistants, Go services on AWS, and releases to Google Play and the App Store.</p>
     <div class="btns">
       <a href="#projects" class="btn primary">View my work</a>
       <a href="https://wa.me/918778162141" target="_blank" rel="noopener" class="btn ghost">💬 WhatsApp me</a>
+    </div>
+    <div class="now mono">
+      <span>Now · <b>ATIUM Sports</b></span><span><b>On-device ML</b></span><span><b>Offline-first</b></span><span><b>AI assistants</b></span>
     </div>
   </div>
   <a href="#about" class="scrollhint mono">SCROLL
@@ -189,90 +305,174 @@
 </header>
 
 <div class="wrap statswrap"><div class="stats reveal" id="stats">
-  <div class="cell"><div class="n" data-c="3" data-suf="+">0</div><div class="l">Years building</div></div>
+  <div class="cell"><div class="n" data-c="4" data-suf="+">0</div><div class="l">Years building</div></div>
   <div class="cell"><div class="n" data-c="100" data-suf="K+">0</div><div class="l">OSS downloads</div></div>
-  <div class="cell"><div class="n" data-c="30" data-suf="%">0</div><div class="l">Download growth</div></div>
+  <div class="cell"><div class="n" data-c="2" data-suf="">0</div><div class="l">Stores · Play &amp; App Store</div></div>
   <div class="cell"><div class="n" data-c="100" data-suf="%">0</div><div class="l">Client satisfaction</div></div>
 </div></div>
 
 <section class="block" id="about"><div class="wrap">
-  <div class="reveal"><p class="eyebrow mono">01 — About</p><h2 class="title">A bit about me</h2></div>
+  <div class="reveal sec-head"><p class="eyebrow mono">01 — About</p><h2 class="title">A bit about me</h2></div>
   <div class="about-grid">
     <div class="reveal">
-      <p>I started in mobile development and never looked back. Over the past three years at Scermlind Healthcare Innovations, I've designed and shipped Android apps that reached real users and moved real numbers — a 30% jump in downloads, a 15% lift in engagement.</p>
-      <p>My core is Flutter and Dart, but I work across the stack: Go and SQL on the backend, React and HTML on the web, and AWS with CloudFormation for deployment. I also own the full Google Play production process — staged rollouts, store listings, and release tracks.</p>
-      <p>I believe the best apps feel invisible — fast, reliable, and obvious to use. That's the bar I build to.</p>
+      <p>I started in mobile development and never looked back. For over four years at Scermlind Healthcare Innovations Private Limited I've built <b>ATIUM Sports</b>, a performance-intelligence platform used by athletes, coaches and sports organisations. I've worked on everything from scheduling and wellness to AI-driven dashboard insights.</p>
+      <p>My core is Flutter and Dart, but I work across the stack: <b>Go</b> and SQL on the backend, React on the web, and <b>AWS</b> with CloudFormation for deployment. Lately I've focused on getting work done on the phone itself: computer vision with ML Kit, offline voice recognition, face matching, and uploads that still go through when the network drops.</p>
+      <p>I believe the best apps feel invisible: fast, reliable, and obvious to use, even with no signal on the sideline of a field. That's the bar I build to.</p>
     </div>
-    <div class="reveal facts">
+    <div class="side">
+    <div class="portrait-stage reveal">
+      <div class="portrait">
+        <span class="layer l1"></span><span class="layer l2"></span>
+        <div class="layer photo"><img src="profile.jpg" alt="Pugazhenthi Manikandan" onerror="this.parentNode.textContent='PM'"></div>
+        <span class="chip mono"><i></i>Flutter · 4+ yrs</span>
+        <span class="chip chip2 mono">Chennai, IN</span>
+      </div>
+    </div>
+    <div class="reveal facts tilt"><span class="glare"></span>
       <div><span class="k">Based in</span><span class="v">Chennai, India</span></div>
       <div><span class="k">Role</span><span class="v">Flutter Developer</span></div>
-      <div><span class="k">Experience</span><span class="v">3+ years</span></div>
+      <div><span class="k">Experience</span><span class="v">4+ years</span></div>
+      <div><span class="k">Platforms</span><span class="v">Android · iOS · Web</span></div>
+      <div><span class="k">Focus</span><span class="v">On-device ML · Offline-first</span></div>
       <div><span class="k">Education</span><span class="v">B.E. Computer Science</span></div>
+    </div>
     </div>
   </div>
 </div></section>
 
 <section class="block" id="skills"><div class="wrap">
-  <div class="reveal"><p class="eyebrow mono">02 — Skills</p><h2 class="title">What I work with</h2></div>
+  <div class="reveal sec-head"><p class="eyebrow mono">02 — Skills</p><h2 class="title">What I work with</h2></div>
+  <div class="ring-stage" aria-hidden="true"><div class="ring" id="ring"></div></div>
   <div class="skills-grid" id="skillsgrid"></div>
 </div></section>
 
 <section class="block" id="experience"><div class="wrap">
-  <div class="reveal"><p class="eyebrow mono">03 — Experience</p><h2 class="title">Where I've worked</h2></div>
+  <div class="reveal sec-head"><p class="eyebrow mono">03 — Experience</p><h2 class="title">Where I've worked</h2></div>
   <div class="timeline">
-    <div class="tl-item reveal">
+    <div class="tl-item reveal"><div class="tl-card tilt"><span class="glare"></span>
       <div class="head"><h3>Flutter Developer</h3><span class="when mono">Dec 2022 — Present</span></div>
-      <p class="org">Scermlind Healthcare Innovations Pvt Ltd · Chennai</p>
+      <p class="org">Scermlind Healthcare Innovations Private Limited · Chennai</p>
       <ul>
-        <li>Designed and shipped Android applications reaching 1,000+ downloads.</li>
-        <li>Own end-to-end Google Play production releases — staged rollouts, store listings, release tracks.</li>
-        <li>Provision and deploy cloud infrastructure on AWS using CloudFormation.</li>
-        <li>Optimized app performance, lifting user engagement by 15%.</li>
+        <li><span>Build the <b>ATIUM Sports</b> mobile apps for Android and iOS: calendar and schedules, tasks, wellness and monitoring dashboards, competitions, drive, reports and global search.</span></li>
+        <li><span>Built <b>ATIUM AssessPro</b> fitness-testing features that run on the phone: an ML Kit pose sit-up counter, a camera sprint timer with multi-runner mode, and readings taken from photos of measuring instruments.</span></li>
+        <li><span>Shipped <b>face-scan attendance</b> that runs entirely on the device with a custom Dart recogniser and no server, plus <b>offline voice wellness check-ins</b>.</span></li>
+        <li><span>Designed the <b>offline-first</b> layer: an upload outbox and offline data packs, so coaches can capture data with no signal and sync later.</span></li>
+        <li><span>Integrated the in-app <b>AI assistant</b>, with chat, file attachments and dashboard insights.</span></li>
+        <li><span>Work on <b>Go</b> backend services such as wearable-device sync, and deploy AWS infrastructure with CloudFormation.</span></li>
+        <li><span>Own production releases on <b>Google Play</b> and the <b>App Store</b>, and track feature adoption with PostHog analytics.</span></li>
       </ul>
-    </div>
-    <div class="tl-item reveal">
+    </div></div>
+    <div class="tl-item reveal"><div class="tl-card tilt"><span class="glare"></span>
       <div class="head"><h3>Flutter Developer · Internship</h3><span class="when mono">Jul 2022 — Dec 2022</span></div>
-      <p class="org">Scermlind Healthcare Innovations Pvt Ltd · Chennai</p>
+      <p class="org">Scermlind Healthcare Innovations Private Limited · Chennai</p>
       <ul>
-        <li>Drove a 20% increase in user engagement and 30% growth in app downloads.</li>
-        <li>Implemented new features for Android apps using Flutter.</li>
-        <li>Integrated RESTful APIs and third-party libraries to extend functionality.</li>
+        <li><span>Drove a 20% increase in user engagement and 30% growth in app downloads.</span></li>
+        <li><span>Implemented new features for Android apps using Flutter.</span></li>
+        <li><span>Integrated RESTful APIs and third-party libraries to extend functionality.</span></li>
       </ul>
-    </div>
+    </div></div>
   </div>
 </div></section>
 
-<section class="block" id="education"><div class="wrap">
-  <div class="reveal"><p class="eyebrow mono">04 — Education</p><h2 class="title">Studies</h2></div>
-  <div class="timeline">
-    <div class="tl-item reveal">
-      <div class="head"><h3>B.E. — Computer Science &amp; Engineering</h3><span class="when mono">2018 — 2022</span></div>
-      <p class="org">University College of Engineering, Tindivanam</p>
-    </div>
-    <div class="tl-item reveal">
-      <div class="head"><h3>HSC — State Board</h3><span class="when mono">2016 — 2018</span></div>
-      <p class="org">St. Francis D'Assisi Matric Hr Sec School, Tindivanam</p>
-    </div>
-    <div class="tl-item reveal">
-      <div class="head"><h3>SSLC — State Board</h3><span class="when mono">2014 — 2016</span></div>
-      <p class="org">St. Francis D'Assisi Matric Hr Sec School, Tindivanam</p>
-    </div>
-  </div>
+<section class="block" id="highlights"><div class="wrap">
+  <div class="reveal sec-head"><p class="eyebrow mono">04 — Highlights</p><h2 class="title">What I've built lately</h2></div>
+  <div class="hl-grid" id="hlgrid"></div>
 </div></section>
 
 <section class="block" id="projects"><div class="wrap">
-  <div class="reveal"><p class="eyebrow mono">05 — Projects</p><h2 class="title">Selected work</h2></div>
+  <div class="reveal sec-head"><p class="eyebrow mono">05 — Projects</p><h2 class="title">Selected work</h2></div>
 
-  <div class="proj reveal"><div class="inner">
+  <div class="proj reveal tilt"><span class="glare"></span><div class="inner">
     <div class="visual">
-      <div class="phoneframe" onclick="openLB('weather-app-screenshot.jpg')"><img src="weather-app-screenshot.jpg" alt="Weather & News app"></div>
+      <div class="phone3d" onclick="openLB('atium-app-screenshot.jpg')"><img src="atium-app-screenshot.jpg" alt="ATIUM Sports app"></div>
       <span class="ziphint">tap to enlarge</span>
     </div>
-    <div class="body">
-      <span class="pill mono">Cross-platform · Flutter</span>
+    <div class="body z1">
+      <span class="pill mono">Professional · Flutter</span><span class="pill flag mono">Flagship</span>
+      <h3>ATIUM Sports</h3>
+      <p class="tagl">Performance Intelligence Platform</p>
+      <p class="desc">A performance-intelligence platform for athletes, coaches, academies and sports organisations. I build the ATIUM mobile apps at Scermlind Healthcare Innovations Private Limited. They turn training, wellness and wearable data into insights through schedules, live dashboards, team communication and an AI assistant.</p>
+      <ul class="feat">
+        <li>Calendar, schedules &amp; task management</li>
+        <li>Wellness, training load &amp; wearable monitoring</li>
+        <li>AI assistant with dashboard insights</li>
+        <li>Face-scan attendance, fully on-device</li>
+        <li>Offline voice wellness check-ins</li>
+        <li>Competitions, drive, reports &amp; global search</li>
+      </ul>
+      <div class="stacktags"><span>Flutter</span><span>Dart</span><span>Go</span><span>AWS</span><span>ML Kit</span><span>Vosk</span><span>PostHog</span><span>REST</span></div>
+      <div class="locknote"><span>🔒</span><span>Proprietary product · Scermlind Healthcare Innovations Private Limited. Source, builds, and demo are not public.</span></div>
+    </div>
+  </div></div>
+
+  <div class="proj flipside reveal tilt"><span class="glare"></span><div class="inner">
+    <div class="visual">
+      <div class="phone3d" style="cursor:default">
+        <div class="mock">
+          <span class="mt mono">Sprint · 30 m</span>
+          <svg class="dial" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle class="arc" cx="50" cy="50" r="45" fill="none" stroke="url(#dg)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 50 50)"/><defs><linearGradient id="dg"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#8B7CF6"/></linearGradient></defs></svg>
+          <span class="time">04.82s</span>
+          <svg class="pose" viewBox="0 0 44 58" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="7" r="5"/><path d="M22 12v18M22 18l-10 7M22 18l11-4M22 30l-9 14 -4 10M22 30l8 12 8 6"/></svg>
+          <div class="lanes">
+            <div class="lane"><span>Runner 1</span><b>4.82</b></div>
+            <div class="lane"><span>Runner 2</span><b>5.06</b></div>
+            <div class="lane"><span>Sit-ups · pose</span><b>32</b></div>
+          </div>
+        </div>
+      </div>
+      <span class="ziphint">illustration</span>
+    </div>
+    <div class="body z1">
+      <span class="pill mono">Professional · Flutter</span>
+      <h3>ATIUM AssessPro</h3>
+      <p class="tagl">Field Fitness Testing, On-Device</p>
+      <p class="desc">A field-testing app that lets coaches run athlete assessments with just a phone. The camera times sprints, counts sit-ups and reads measuring instruments. It works fully offline and syncs back to ATIUM when the network returns.</p>
+      <ul class="feat">
+        <li>Camera sprint timer: manual, stopwatch, multi-runner</li>
+        <li>ML Kit pose-based sit-up counting</li>
+        <li>Instrument readings from photos, on-device first</li>
+        <li>Face-scan athlete lookup</li>
+        <li>Offline packs + resilient upload outbox</li>
+        <li>Optional AI fallback for hard-to-read photos</li>
+      </ul>
+      <div class="stacktags"><span>Flutter</span><span>Dart</span><span>Google ML Kit</span><span>Camera</span><span>AWS S3</span><span>Offline sync</span></div>
+      <div class="locknote"><span>🔒</span><span>Proprietary product · Scermlind Healthcare Innovations Private Limited. Not publicly available.</span></div>
+    </div>
+  </div></div>
+
+  <div class="proj reveal tilt"><span class="glare"></span><div class="inner">
+    <div class="visual" style="background:radial-gradient(420px 420px at 50% 40%, rgba(76,175,80,.13), transparent 60%), radial-gradient(circle at 1px 1px, rgba(129,199,132,.08) 1px, transparent 0); background-size:auto, 34px 34px;">
+      <div class="logo3d" id="logo3d" onclick="openLB('thamizh-logo.png')"></div>
+      <span class="ziphint">tap to enlarge</span>
+    </div>
+    <div class="body z1">
+      <span class="pill mono">Personal · Flutter · Android</span>
+      <h3>Thamizh</h3>
+      <p class="tagl">Your money, on autopilot</p>
+      <p class="desc">A private personal-finance app that turns bank SMS into transactions automatically, so there's nothing to type. It brings accounts, budgets, investments and insurance into one place, and everything stays on the phone with no server and no sign-up.</p>
+      <ul class="feat">
+        <li>Bank SMS parser → auto-categorised transactions</li>
+        <li>Budgets that warn before you overspend</li>
+        <li>Mutual fund NAV + stock prices, SIPs &amp; XIRR</li>
+        <li>Insurance policies incl. Postal Life Insurance maths</li>
+        <li>AES-encrypted backups, daily auto-backup</li>
+        <li>Spend calendar, streaks &amp; achievement badges</li>
+      </ul>
+      <div class="stacktags"><span>Flutter</span><span>Dart</span><span>Drift · SQLite</span><span>fl_chart</span><span>Kotlin SMS receiver</span><span>AES</span><span>Local notifications</span></div>
+      <p class="meta mono">🔒 Private by design · data never leaves the device</p>
+    </div>
+  </div></div>
+
+  <div class="proj flipside reveal tilt"><span class="glare"></span><div class="inner">
+    <div class="visual">
+      <div class="phone3d" onclick="openLB('weather-app-screenshot.jpg')"><img src="weather-app-screenshot.jpg" alt="Weather & News app"></div>
+      <span class="ziphint">tap to enlarge</span>
+    </div>
+    <div class="body z1">
+      <span class="pill mono">Open source · Flutter</span>
       <h3>Weather &amp; News</h3>
       <p class="tagl">Location-Aware Daily Companion</p>
-      <p class="desc">A cross-platform Flutter app that detects your location and pairs real-time weather with mood-matched news — calm reads on rainy days, urgent headlines when it storms. Includes a 5-day forecast, article bookmarking, dark mode, and offline-saved articles.</p>
+      <p class="desc">A cross-platform Flutter app that detects your location and pairs real-time weather with news that fits the mood: calm reads on rainy days, urgent headlines when it storms. It also has a 5-day forecast, article bookmarking, dark mode and articles saved for offline reading.</p>
       <ul class="feat">
         <li>Mood-matched news: sunny → upbeat, stormy → alerts</li>
         <li>Real-time weather: humidity, wind, feels-like, UV</li>
@@ -288,34 +488,31 @@
       </div>
     </div>
   </div></div>
+</div></section>
 
-  <div class="proj reveal"><div class="inner">
-    <div class="visual">
-      <div class="phoneframe" onclick="openLB('atium-app-screenshot.jpg')"><img src="atium-app-screenshot.jpg" alt="ATIUM Sports app"></div>
-      <span class="ziphint">tap to enlarge</span>
-    </div>
-    <div class="body">
-      <span class="pill mono">Professional · Flutter</span>
-      <h3>ATIUM Sports</h3>
-      <p class="tagl">Performance Intelligence Platform</p>
-      <p class="desc">A performance-intelligence platform for athletes, coaches, academies, and sports organisations. I work on the ATIUM mobile app at Scermlind Healthcare Innovations — turning training and health data into actionable insights through schedules, performance dashboards, and team communication.</p>
-      <ul class="feat">
-        <li>Centralized performance &amp; training tracking</li>
-        <li>Analytics dashboards that visualise trends</li>
-        <li>Collaboration tools for coaches &amp; medical staff</li>
-        <li>Injury-prevention &amp; recovery tracking</li>
-      </ul>
-      <div class="stacktags"><span>Flutter</span><span>Dart</span><span>REST APIs</span><span>State Mgmt</span><span>Analytics</span></div>
-      <div class="locknote"><span>🔒</span><span>Proprietary product · Scermlind Healthcare Innovations Pvt Ltd. Source, builds, and demo are not public.</span></div>
-    </div>
-  </div></div>
+<section class="block" id="education"><div class="wrap">
+  <div class="reveal sec-head"><p class="eyebrow mono">06 — Education</p><h2 class="title">Studies</h2></div>
+  <div class="timeline">
+    <div class="tl-item reveal"><div class="tl-card tilt"><span class="glare"></span>
+      <div class="head"><h3>B.E. — Computer Science &amp; Engineering</h3><span class="when mono">2018 — 2022</span></div>
+      <p class="org" style="margin-bottom:0">University College of Engineering, Tindivanam</p>
+    </div></div>
+    <div class="tl-item reveal"><div class="tl-card tilt"><span class="glare"></span>
+      <div class="head"><h3>HSC — State Board</h3><span class="when mono">2016 — 2018</span></div>
+      <p class="org" style="margin-bottom:0">St. Francis D'Assisi Matric Hr Sec School, Tindivanam</p>
+    </div></div>
+    <div class="tl-item reveal"><div class="tl-card tilt"><span class="glare"></span>
+      <div class="head"><h3>SSLC — State Board</h3><span class="when mono">2014 — 2016</span></div>
+      <p class="org" style="margin-bottom:0">St. Francis D'Assisi Matric Hr Sec School, Tindivanam</p>
+    </div></div>
+  </div>
 </div></section>
 
 <section class="block" id="contact"><div class="wrap">
-  <div class="reveal"><p class="eyebrow mono">06 — Contact</p><h2 class="title">Let's build something</h2></div>
+  <div class="reveal sec-head"><p class="eyebrow mono">07 — Contact</p><h2 class="title">Let's build something</h2></div>
   <div class="contact-grid">
     <div class="reveal">
-      <p class="lead">Have a project in mind or just want to say hi? Message me on WhatsApp or send a note — it lands straight in my chat.</p>
+      <p class="lead">Have a project in mind or just want to say hi? Message me on WhatsApp or send a note. It lands straight in my chat.</p>
       <div class="clist">
         <a href="https://wa.me/918778162141" target="_blank" rel="noopener"><span class="ic">💬</span> WhatsApp · +91 87781 62141</a>
         <a href="mailto:paripugal2001@gmail.com"><span class="ic">✉</span> paripugal2001@gmail.com</a>
@@ -323,10 +520,10 @@
         <div><span class="ic">⚲</span> Chennai, India</div>
       </div>
     </div>
-    <div class="reveal form">
-      <label>Name</label><input id="f-name" placeholder="Your name">
-      <label>Email <span style="color:var(--mist)">(optional)</span></label><input id="f-email" type="email" placeholder="you@email.com">
-      <label>Message</label><textarea id="f-msg" rows="4" placeholder="Tell me about your project"></textarea>
+    <div class="reveal form tilt"><span class="glare"></span>
+      <label for="f-name">Name</label><input id="f-name" placeholder="Your name">
+      <label for="f-email">Email <span style="color:var(--mist)">(optional)</span></label><input id="f-email" type="email" placeholder="you@email.com">
+      <label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="Tell me about your project"></textarea>
       <button onclick="sendWA()">💬 Send via WhatsApp</button>
       <p class="note">Opens WhatsApp with your message pre-filled, addressed to me.</p>
     </div>
@@ -342,124 +539,197 @@
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(pointer: fine)').matches;
+
+document.querySelectorAll('#mm a').forEach(a => a.addEventListener('click', () => { document.getElementById('mm').style.display = 'none'; }));
 
 const SKILLS = [
-  ['Flutter','Expert','Mobile',95],['Dart','Advanced','Language',90],['Go','Intermediate','Backend',65],
-  ['JavaScript','Advanced','Language',82],['React','Advanced','Web',80],['HTML / CSS','Advanced','Web',85],
-  ['SQL','Advanced','Data',80],['Firebase','Advanced','Backend',85],['REST / GraphQL','Advanced','API',88],
-  ['State Mgmt','Advanced','BLoC · Riverpod · Provider',88],['AWS','Advanced','Cloud',78],
-  ['CloudFormation','Intermediate','IaC · Deployment',65],['CI/CD · DevOps','Intermediate','Ops',62],
-  ['Google Play Console','Advanced','Release Mgmt',85]
+  ['Flutter','Expert','Mobile · Android & iOS',95],['Dart','Advanced','Language',92],['Go','Intermediate','Backend services',70],
+  ['On-device ML','Advanced','ML Kit · pose · face · OCR',80],['Offline-first','Advanced','Outbox · sync · SQLite',85],
+  ['State Mgmt','Advanced','BLoC · Riverpod · Provider',88],['REST / GraphQL','Advanced','API',88],
+  ['AWS','Advanced','S3 · Cognito · Bedrock',78],['CloudFormation','Intermediate','IaC · Deployment',65],
+  ['JavaScript / React','Advanced','Web',80],['SQL','Advanced','Data',80],['Firebase','Advanced','Backend',82],
+  ['PostHog','Advanced','Product analytics',78],['CI/CD · DevOps','Intermediate','Ops',62],
+  ['Google Play Console','Advanced','Release management',88],['App Store Connect','Advanced','iOS releases',78]
 ];
 document.getElementById('skillsgrid').innerHTML = SKILLS.map(([n,l,c,p]) =>
-  `<div class="skill reveal tilt"><div class="top"><h3>${n}</h3><span class="lvl mono">${l}</span></div>
-   <p class="cat">${c}</p><div class="bar"><i data-w="${p}"></i></div></div>`).join('');
+  `<div class="skill reveal tilt"><span class="glare"></span><div class="top z1"><h3>${n}</h3><span class="lvl mono">${l}</span></div>
+   <p class="cat z1">${c}</p><div class="bar z1"><i data-w="${p}"></i></div></div>`).join('');
 
-const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){
+const RING = ['Flutter','Dart','Go','ML Kit','AWS','Riverpod','SQLite','PostHog','React','Firebase','Bedrock','CloudFormation'];
+const ringR = Math.round(150 / (2 * Math.tan(Math.PI / RING.length))) + 26;
+document.getElementById('ring').innerHTML = RING.map((t,i) =>
+  `<span class="mono" style="transform:rotateY(${i*360/RING.length}deg) translateZ(${ringR}px)">${t}</span>`).join('');
+
+const HIGHLIGHTS = [
+  ['📷','Camera sprint timer','Computer vision','The phone camera detects runners crossing the line. It supports manual, stopwatch and multi-runner modes, so no timing gates are needed.'],
+  ['🧍','Pose-based sit-ups','ML Kit pose','Counts sit-up reps live from the camera using ML Kit body-pose landmarks and runs completely on the phone.'],
+  ['🙂','Face-scan attendance','On-device recognition','Face detection with ML Kit, matched by a recogniser I wrote in pure Dart. No API calls and no model files to download.'],
+  ['🎙️','Offline voice check-ins','Speech · Vosk','Athletes say their wellness answers out loud. Android uses an offline Vosk engine and iOS uses speech-to-text, and each answer has a one-tap Undo.'],
+  ['📏','Read it from a photo','OCR + geometry','Reads height and sit-and-reach scales from a photo, on the device first. Users choose phone-only, AI-only or phone-then-AI.'],
+  ['📡','Offline-first outbox','Resilient sync','Captured data waits in a queue until the network returns. The payload is kept byte-for-byte so the backend can tell when an upload is a duplicate.'],
+  ['✨','AI assistant & insights','AWS Bedrock','Chat with attachments, plus a one-tap AI briefing on every dashboard built from KPIs calculated on the device.'],
+  ['⌚','Wearable sync','Go · backend','Go services that pull wearable and monitoring data into ATIUM, which feeds training-load and wellness dashboards.']
+];
+document.getElementById('hlgrid').innerHTML = HIGHLIGHTS.map(([ic,t,tag,d]) =>
+  `<div class="flip reveal" tabindex="0"><div class="card">
+     <div class="face front"><span class="ico">${ic}</span><div><p class="tag mono">${tag}</p><h3>${t}</h3></div><span class="turn mono">hover / tap to flip ↻</span></div>
+     <div class="face back"><h4>${t}</h4><p>${d}</p></div>
+   </div></div>`).join('');
+document.getElementById('logo3d').innerHTML = Array.from({ length:8 }, (_, i) =>
+  `<img class="ex" src="thamizh-logo.png" alt="" style="transform:translateZ(${-16 + i * 2}px)">`).join('') +
+  '<img class="top" src="thamizh-logo.png" alt="Thamizh app logo" style="transform:translateZ(2px)">';
+document.querySelectorAll('.flip').forEach(f => {
+  f.addEventListener('click', () => f.classList.toggle('on'));
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('on'); } });
+});
+
+const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) {
   e.target.classList.add('in');
-  if(e.target.id==='stats') e.target.querySelectorAll('.n').forEach(runCount);
-  e.target.querySelectorAll('.bar > i').forEach(i=> i.style.width=i.dataset.w+'%');
-  io.unobserve(e.target); }}); }, { threshold:0.15 });
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-function runCount(el){ const to=+el.dataset.c, suf=el.dataset.suf||'', t0=performance.now(), d=1400;
-  (function tick(now){ const p=Math.min((now-t0)/d,1), v=Math.round((1-Math.pow(1-p,3))*to); el.textContent=v+suf; if(p<1) requestAnimationFrame(tick); })(performance.now()); }
+  if (e.target.id === 'stats') e.target.querySelectorAll('.n').forEach(runCount);
+  e.target.querySelectorAll('.bar > i').forEach(i => i.style.width = i.dataset.w + '%');
+  io.unobserve(e.target); }}); }, { threshold:0.12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.classList.contains('skill') || el.classList.contains('flip')) ? ((i % 4) * 70) + 'ms' : ''; io.observe(el); });
+function runCount(el){ const to = +el.dataset.c, suf = el.dataset.suf || '', t0 = performance.now(), d = 1400;
+  (function tick(now){ const p = Math.min((now - t0) / d, 1), v = Math.round((1 - Math.pow(1 - p, 3)) * to); el.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); })(performance.now()); }
 
-const spy = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){
-  document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id)); }});
+const spy = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) {
+  document.querySelectorAll('nav .links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }});
 }, { rootMargin:'-45% 0px -50% 0px' });
-document.querySelectorAll('section.block, header.hero').forEach(s=>spy.observe(s));
+document.querySelectorAll('section.block, header.hero').forEach(s => spy.observe(s));
 
-function openLB(src){ document.getElementById('lb-img').src=src; document.getElementById('lb').classList.add('open'); }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('lb').classList.remove('open'); });
-
-function sendWA(){ const n=document.getElementById('f-name').value, em=document.getElementById('f-email').value, m=document.getElementById('f-msg').value;
-  const text=`Hi Pugazhenthi, I'm ${n||'(name)'}${em?' ('+em+')':''}.%0A%0A${encodeURIComponent(m||'')}`;
-  window.open(`https://wa.me/918778162141?text=${text}`,'_blank'); }
-
-/* 3D-tilt on cards */
-function addTilt(el){
-  el.addEventListener('pointermove', e=>{ const r=el.getBoundingClientRect();
-    const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
-    el.style.transform=`perspective(800px) rotateX(${-py*7}deg) rotateY(${px*7}deg) translateY(-4px)`; });
-  el.addEventListener('pointerleave', ()=>{ el.style.transform='perspective(800px) rotateX(0) rotateY(0) translateY(0)'; });
+const progress = document.getElementById('progress'), hero = document.getElementById('herocontent');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  if (!reduceMotion) hero.style.setProperty('--hp', Math.min(scrollY / innerHeight, 1).toFixed(3));
 }
-document.querySelectorAll('.tilt, .proj').forEach(addTilt);
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
-/* ---------- page-wide 3D: particle depth field + hero centerpiece ---------- */
+function openLB(src){ document.getElementById('lb-img').src = src; document.getElementById('lb').classList.add('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lb').classList.remove('open'); });
+
+function sendWA(){ const n = document.getElementById('f-name').value, em = document.getElementById('f-email').value, m = document.getElementById('f-msg').value;
+  const text = encodeURIComponent(`Hi Pugazhenthi, I'm ${n || '(name)'}${em ? ' (' + em + ')' : ''}.\n\n${m || ''}`);
+  window.open(`https://wa.me/918778162141?text=${text}`, '_blank'); }
+
+function addTilt(el){
+  const max = el.classList.contains('proj') ? 5 : 9;
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    el.classList.add('live');
+    el.style.setProperty('--gx', ((px + 0.5) * 100) + '%'); el.style.setProperty('--gy', ((py + 0.5) * 100) + '%');
+    el.style.transform = `perspective(1000px) rotateX(${-py * max}deg) rotateY(${px * max}deg) translateY(-4px)`; });
+  el.addEventListener('pointerleave', () => { el.classList.remove('live'); el.style.transform = ''; });
+}
+if (finePointer && !reduceMotion) document.querySelectorAll('.tilt').forEach(addTilt);
+
 (function(){
-  const canvas=document.getElementById('bg-canvas');
-  const renderer=new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  renderer.outputEncoding=THREE.sRGBEncoding;
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 200);
-  camera.position.set(0,0,14);
+  if (!window.THREE) return;
+  const canvas = document.getElementById('bg-canvas');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true }); } catch (err) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05060a, 0.022);
+  const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 200);
+  camera.position.set(0, 0, 14);
 
-  scene.add(new THREE.AmbientLight(0x8899bb,0.7));
-  const l1=new THREE.PointLight(0x2DD4BF,2.2,60); l1.position.set(-8,5,8); scene.add(l1);
-  const l2=new THREE.PointLight(0x8B7CF6,2.0,60); l2.position.set(8,-4,6); scene.add(l2);
+  scene.add(new THREE.AmbientLight(0x8899bb, 0.6));
+  const l1 = new THREE.PointLight(0x2DD4BF, 2.4, 60); l1.position.set(-8, 5, 8); scene.add(l1);
+  const l2 = new THREE.PointLight(0x8B7CF6, 2.2, 60); l2.position.set(8, -4, 6); scene.add(l2);
 
-  /* hero centerpiece: glowing icosahedron points + wireframe that breathes */
-  const heroGroup=new THREE.Group(); scene.add(heroGroup);
-  const ico=new THREE.IcosahedronGeometry(3.0, 5);
-  const basePos=ico.attributes.position.array.slice();
-  const cA=new THREE.Color(0x2DD4BF), cB=new THREE.Color(0x8B7CF6);
-  const vcount=ico.attributes.position.count, colors=new Float32Array(vcount*3);
-  for(let i=0;i<vcount;i++){ const c=Math.random()>0.5?cA:cB; colors[i*3]=c.r; colors[i*3+1]=c.g; colors[i*3+2]=c.b; }
-  ico.setAttribute('color', new THREE.BufferAttribute(colors,3));
-  const pts=new THREE.Points(ico, new THREE.PointsMaterial({ size:0.045, vertexColors:true, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false }));
+  const cA = new THREE.Color(0x2DD4BF), cB = new THREE.Color(0x8B7CF6);
+  const heroGroup = new THREE.Group(); scene.add(heroGroup);
+
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55, 1),
+    new THREE.MeshStandardMaterial({ color:0x0e1a24, metalness:0.85, roughness:0.22, flatShading:true, emissive:0x0b2b2a, emissiveIntensity:0.6, transparent:true }));
+  heroGroup.add(core);
+
+  const ico = new THREE.IcosahedronGeometry(3.0, 5);
+  const basePos = ico.attributes.position.array.slice();
+  const vcount = ico.attributes.position.count, colors = new Float32Array(vcount * 3);
+  for (let i = 0; i < vcount; i++) { const c = Math.random() > 0.5 ? cA : cB; colors[i*3] = c.r; colors[i*3+1] = c.g; colors[i*3+2] = c.b; }
+  ico.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const pts = new THREE.Points(ico, new THREE.PointsMaterial({ size:0.045, vertexColors:true, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false }));
   heroGroup.add(pts);
-  const wire=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(3.0,2)),
-    new THREE.LineBasicMaterial({ color:0x2DD4BF, transparent:true, opacity:0.22 }));
+  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(3.0, 2)),
+    new THREE.LineBasicMaterial({ color:0x2DD4BF, transparent:true, opacity:0.2 }));
   heroGroup.add(wire);
-  const halo=new THREE.Mesh(new THREE.SphereGeometry(3.6,32,32), new THREE.MeshBasicMaterial({ color:0x2DD4BF, transparent:true, opacity:0.04, side:THREE.BackSide }));
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(3.6, 32, 32), new THREE.MeshBasicMaterial({ color:0x2DD4BF, transparent:true, opacity:0.04, side:THREE.BackSide }));
   heroGroup.add(halo);
 
-  /* deep starfield behind whole page */
-  const N=2600, pos=new Float32Array(N*3), col=new Float32Array(N*3);
-  for(let i=0;i<N;i++){ pos[i*3]=(Math.random()-0.5)*70; pos[i*3+1]=(Math.random()-0.5)*70; pos[i*3+2]=(Math.random()-0.5)*40-8;
-    const c=Math.random()>0.5?cA:cB; col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b; }
-  const sg=new THREE.BufferGeometry();
-  sg.setAttribute('position', new THREE.BufferAttribute(pos,3));
-  sg.setAttribute('color', new THREE.BufferAttribute(col,3));
-  const stars=new THREE.Points(sg, new THREE.PointsMaterial({ size:0.07, vertexColors:true, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false }));
+  const orbits = [];
+  [[4.3, 0x2DD4BF, 0.9, 0.35], [5.1, 0x8B7CF6, -1.15, -0.25], [5.8, 0xE9C46A, 0.5, 0.15]].forEach(([r, col, tilt, speed]) => {
+    const pivot = new THREE.Group(); pivot.rotation.x = tilt; pivot.rotation.z = tilt * 0.4; heroGroup.add(pivot);
+    const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 180), new THREE.MeshBasicMaterial({ color:col, transparent:true, opacity:0.35 }));
+    ringMesh.rotation.x = Math.PI / 2; pivot.add(ringMesh);
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 20), new THREE.MeshBasicMaterial({ color:col }));
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), new THREE.MeshBasicMaterial({ color:col, transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false }));
+    moon.add(glow); pivot.add(moon);
+    orbits.push({ pivot, ringMesh, moon, glow, r, speed, phase:Math.random() * Math.PI * 2 });
+  });
+
+  const N = 2600, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { pos[i*3] = (Math.random() - 0.5) * 70; pos[i*3+1] = (Math.random() - 0.5) * 70; pos[i*3+2] = (Math.random() - 0.5) * 40 - 8;
+    const c = Math.random() > 0.5 ? cA : cB; col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b; }
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  sg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ size:0.07, vertexColors:true, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false }));
   scene.add(stars);
 
-  let mx=0,my=0,scrollY=0;
-  window.addEventListener('pointermove', e=>{ mx=e.clientX/innerWidth-0.5; my=e.clientY/innerHeight-0.5; });
-  window.addEventListener('scroll', ()=>{ scrollY=window.scrollY; }, { passive:true });
-  function resize(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); }
-  window.addEventListener('resize', resize); resize();
-  // position centerpiece toward the right on wide screens
-  function place(){ heroGroup.position.x = innerWidth<880 ? 0 : 4.0; heroGroup.position.z = innerWidth<880 ? -2 : 0; }
-  place(); window.addEventListener('resize', place);
+  const shapes = [];
+  const shapeGeos = [new THREE.OctahedronGeometry(0.5), new THREE.TetrahedronGeometry(0.55), new THREE.BoxGeometry(0.6, 0.6, 0.6), new THREE.TorusGeometry(0.4, 0.13, 10, 28)];
+  for (let i = 0; i < 14; i++) {
+    const m = new THREE.Mesh(shapeGeos[i % shapeGeos.length], new THREE.MeshStandardMaterial({ color:i % 2 ? 0x2DD4BF : 0x8B7CF6, metalness:0.6, roughness:0.3, wireframe:i % 3 === 0, transparent:true, opacity:0.55 }));
+    m.position.set((Math.random() - 0.5) * 26, -8 - Math.random() * 60, -4 - Math.random() * 10);
+    m.userData = { rx:(Math.random() - 0.5) * 0.01, ry:(Math.random() - 0.5) * 0.012, baseY:m.position.y };
+    scene.add(m); shapes.push(m);
+  }
 
-  const arr=ico.attributes.position.array;
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+  function resize(){ camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+    const wide = innerWidth >= 880, aspect = innerWidth / innerHeight;
+    heroGroup.position.x = wide ? Math.min(3.2 * aspect, 7) : 0; heroGroup.position.z = wide ? -1.5 : -4; }
+  addEventListener('resize', resize); resize();
+
+  const arr = ico.attributes.position.array;
+  let visible = true;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) requestAnimationFrame(animate); });
+
   function animate(t){
-    requestAnimationFrame(animate);
-    const prog=Math.min(scrollY/innerHeight,1);
-    // breathing displacement along normals (approx via normalize of base position)
-    const time=t*0.001;
-    for(let i=0;i<vcount;i++){ const ix=i*3;
-      const bx=basePos[ix], by=basePos[ix+1], bz=basePos[ix+2];
-      const len=Math.sqrt(bx*bx+by*by+bz*bz)||1;
-      const d=1+0.06*Math.sin(time*1.4 + bx*1.2 + by*1.2);
-      arr[ix]=bx/len*3.0*d; arr[ix+1]=by/len*3.0*d; arr[ix+2]=bz/len*3.0*d;
-    }
-    ico.attributes.position.needsUpdate=true;
-    heroGroup.rotation.y += 0.0016 + mx*0.0009;
+    if (!visible) return;
+    if (!reduceMotion) requestAnimationFrame(animate);
+    const sy = scrollY, prog = Math.min(sy / innerHeight, 1), time = t * 0.001;
+    for (let i = 0; i < vcount; i++) { const ix = i * 3;
+      const bx = basePos[ix], by = basePos[ix+1], bz = basePos[ix+2];
+      const len = Math.sqrt(bx*bx + by*by + bz*bz) || 1;
+      const d = 1 + 0.06 * Math.sin(time * 1.4 + bx * 1.2 + by * 1.2);
+      arr[ix] = bx / len * 3.0 * d; arr[ix+1] = by / len * 3.0 * d; arr[ix+2] = bz / len * 3.0 * d; }
+    ico.attributes.position.needsUpdate = true;
+    heroGroup.rotation.y += 0.0016 + mx * 0.0009;
     heroGroup.rotation.x += 0.0006;
+    core.rotation.y -= 0.004; core.rotation.z += 0.002;
     wire.rotation.y -= 0.0010; wire.rotation.x -= 0.0004;
-    heroGroup.position.y = prog*7;                 // drift up as you scroll
-    const op = Math.max(0, 1-prog*1.4);
-    pts.material.opacity=0.95*op; wire.material.opacity=0.22*op; halo.material.opacity=0.04*op;
-    stars.rotation.y += 0.0004; stars.position.y = scrollY*0.0016;
-    camera.position.x += (mx*2.2 - camera.position.x)*0.045;
-    camera.position.y += (-my*1.6 - camera.position.y)*0.045;
-    camera.lookAt(heroGroup.position.x*0.4, heroGroup.position.y*0.3, 0);
-    renderer.render(scene,camera);
+    orbits.forEach(o => { const a = time * o.speed + o.phase; o.moon.position.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r); o.glow.scale.setScalar(1 + 0.25 * Math.sin(time * 3 + o.phase)); });
+    heroGroup.position.y = prog * 7;
+    heroGroup.scale.setScalar(1 - prog * 0.25);
+    const op = Math.max(0, 1 - prog * 1.4);
+    pts.material.opacity = 0.95 * op; wire.material.opacity = 0.2 * op; halo.material.opacity = 0.04 * op; core.material.opacity = op;
+    orbits.forEach(o => { o.ringMesh.material.opacity = 0.35 * op; o.moon.visible = op > 0.02; });
+    stars.rotation.y += 0.0004; stars.position.y = sy * 0.0016;
+    shapes.forEach(m => { m.rotation.x += m.userData.rx; m.rotation.y += m.userData.ry; m.position.y = m.userData.baseY + sy * 0.012; });
+    camera.position.x += (mx * 2.2 - camera.position.x) * 0.045;
+    camera.position.y += (-my * 1.6 - camera.position.y) * 0.045;
+    camera.lookAt(0, heroGroup.position.y * 0.3, 0);
+    renderer.render(scene, camera);
   }
   requestAnimationFrame(animate);
+  if (reduceMotion) addEventListener('scroll', () => requestAnimationFrame(animate), { passive:true });
 })();
 </script>
 </body>
